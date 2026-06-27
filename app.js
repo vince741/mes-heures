@@ -153,8 +153,8 @@ function renderEditor() {
   const entry = data[key] || {};
 
   els.selectedDateTitle.textContent = dayLabel(selectedDate);
-  els.startTime.value = entry.start || "";
-  els.endTime.value = entry.end || "";
+  els.startTime.value = entry.start || "06:30";
+  els.endTime.value = entry.end || "15:00";
   els.breakTime.value = entry.break || "00:30";
   els.note.value = entry.note || "";
   els.dayTotal.textContent = minutesToHours(calculateDay(entry));
