@@ -268,3 +268,12 @@ els.todayBtn.addEventListener("click", () => {
 els.exportCsv.addEventListener("click", exportMonthCsv);
 
 renderAll();
+
+// Mode hors ligne officiel pour iPhone / PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Mode hors ligne activé'))
+      .catch(err => console.log('Mode hors ligne non activé', err));
+  });
+}

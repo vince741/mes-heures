@@ -1,20 +1,12 @@
-# Mes Heures
+# Mes Heures - version hors ligne
 
-Petite web app installable sur iPhone depuis Safari.
+Cette version ajoute le fichier sw.js pour ouvrir l'app sans internet.
 
-Fonctions :
-- calendrier mensuel
-- heure de début
-- heure de fin
-- pause
-- note
-- total du jour
-- total du mois
-- sauvegarde locale dans Safari sur l'iPhone
-- export CSV du mois
+Après avoir remplacé les fichiers sur GitHub :
+1. Ouvrir l'app une première fois avec internet.
+2. Attendre que la page charge complètement.
+3. Fermer l'app.
+4. Couper Wi-Fi et 4G/5G.
+5. Réouvrir l'app depuis l'icône iPhone.
 
-Installation iPhone :
-1. Mettre les fichiers sur GitHub Pages.
-2. Ouvrir le lien dans Safari sur iPhone.
-3. Appuyer sur Partager.
-4. Choisir Ajouter à l'écran d'accueil.
+Les heures restent sauvegardées localement sur l'iPhone.
