@@ -155,7 +155,7 @@ function renderEditor() {
   els.selectedDateTitle.textContent = dayLabel(selectedDate);
   els.startTime.value = entry.start || "";
   els.endTime.value = entry.end || "";
-  els.breakTime.value = entry.break || "01:00";
+  els.breakTime.value = entry.break || "00:30";
   els.note.value = entry.note || "";
   els.dayTotal.textContent = minutesToHours(calculateDay(entry));
 }
