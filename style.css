@@ -1,0 +1,254 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --muted: #94a3b8;
+  --text: #f8fafc;
+  --border: rgba(255,255,255,.10);
+  --accent: #38bdf8;
+  --accent2: #22c55e;
+  --danger: #ef4444;
+  --input: #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  color: var(--text);
+}
+
+button, input {
+  font: inherit;
+}
+
+.app {
+  width: min(760px, 100%);
+  margin: 0 auto;
+  padding: calc(18px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+p, footer {
+  color: var(--muted);
+}
+
+.card {
+  background: rgba(17, 24, 39, .88);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 18px 50px rgba(0,0,0,.24);
+  backdrop-filter: blur(12px);
+}
+
+.month-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: center;
+}
+
+.month-controls p {
+  margin-top: 4px;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  color: white;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.round {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: #1f2937;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.ghost {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+
+.primary {
+  background: var(--accent);
+  color: #001018;
+  font-weight: 800;
+}
+
+.secondary {
+  width: 100%;
+  background: #334155;
+  margin-top: 12px;
+}
+
+.danger {
+  background: rgba(239, 68, 68, .18);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, .35);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.day {
+  min-height: 58px;
+  background: #0b1220;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 7px 5px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.day.empty {
+  opacity: .25;
+  pointer-events: none;
+}
+
+.day.today {
+  border-color: var(--accent);
+}
+
+.day.selected {
+  outline: 2px solid var(--accent);
+}
+
+.day.has-data {
+  background: rgba(34, 197, 94, .11);
+}
+
+.day-number {
+  font-weight: 800;
+}
+
+.day-hours {
+  font-size: 12px;
+  color: #86efac;
+}
+
+.selected-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+#dayTotal {
+  font-size: 22px;
+  font-weight: 900;
+  color: #86efac;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 12px;
+  min-height: 48px;
+}
+
+#note {
+  grid-column: span 2;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.summary-card h2 {
+  margin-bottom: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.summary-row strong {
+  font-size: 18px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  padding: 10px;
+}
+
+@media (max-width: 430px) {
+  .app { padding-left: 10px; padding-right: 10px; }
+  h1 { font-size: 27px; }
+  .day { min-height: 54px; border-radius: 12px; }
+  .grid { grid-template-columns: 1fr; }
+  #note { grid-column: span 1; }
+  .actions { grid-template-columns: 1fr; }
+}

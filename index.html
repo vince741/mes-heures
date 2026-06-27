@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mes Heures">
+  <title>Mes Heures</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Mes heures</h1>
+        <p id="subtitle">Calendrier de travail</p>
+      </div>
+      <button id="todayBtn" class="ghost">Aujourd’hui</button>
+    </header>
+
+    <section class="card month-card">
+      <div class="month-controls">
+        <button id="prevMonth" class="round">‹</button>
+        <div>
+          <h2 id="monthTitle">Mois</h2>
+          <p id="monthTotal">0h00 ce mois</p>
+        </div>
+        <button id="nextMonth" class="round">›</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="weekdays">
+        <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+      </div>
+      <div id="calendar" class="calendar"></div>
+    </section>
+
+    <section class="card edit-card">
+      <div class="selected-title">
+        <h2 id="selectedDateTitle">Sélectionne un jour</h2>
+        <p id="dayTotal">0h00</p>
+      </div>
+
+      <div class="grid">
+        <label>
+          Début
+          <input id="startTime" type="time">
+        </label>
+        <label>
+          Fin
+          <input id="endTime" type="time">
+        </label>
+        <label>
+          Pause midi
+          <input id="breakTime" type="time" value="01:00">
+        </label>
+        <label>
+          Note
+          <input id="note" type="text" placeholder="Chantier, remarque...">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="saveBtn" class="primary">Enregistrer</button>
+        <button id="clearBtn" class="danger">Effacer ce jour</button>
+      </div>
+    </section>
+
+    <section class="card summary-card">
+      <h2>Résumé du mois</h2>
+      <div class="summary-row">
+        <span>Total travaillé</span>
+        <strong id="summaryMonth">0h00</strong>
+      </div>
+      <div class="summary-row">
+        <span>Jours remplis</span>
+        <strong id="summaryDays">0</strong>
+      </div>
+      <button id="exportCsv" class="secondary">Exporter le mois en CSV</button>
+    </section>
+
+    <footer>
+      Sauvegarde automatique sur cet iPhone.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
